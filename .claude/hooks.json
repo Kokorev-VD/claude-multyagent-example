@@ -1,0 +1,23 @@
+{
+  "hooks": [
+    {
+      "name": "pre-commit-lint",
+      "match": "Edit|Write|MultiEdit",
+      "when": "before",
+      "command": "npm run lint -- $FILES && npm run format -- $FILES"
+    },
+    {
+      "name": "post-change-test",
+      "match": "Edit|Write",
+      "when": "after",
+      "command": "npm test -- --findRelatedTests $FILES"
+    },
+    {
+      "name": "auto-review-critical",
+      "match": "Edit",
+      "when": "after",
+      "conditional": "$FILES contains 'src/core' or 'src/api'",
+      "command": "echo 'SUGGEST: Use senior-opus subagent for review'"
+    }
+  ]
+}
